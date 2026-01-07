@@ -5,12 +5,13 @@ import matplotlib.dates as mdates
 from datetime import datetime
 
 if __name__ == "__main__":
-    work_path = Path("/Users/tejiang/OneDrive - MNHN/MNHN/2025-10-bag data/Courbes")
+    # work_path = Path("/Users/tejiang/OneDrive - MNHN/MNHN/2025-10-bag data/Courbes")
+    work_path = Path("C:/Users/tjiang/OneDrive - MNHN/MNHN/2025-12-bag data/Courbes")
     file_path = work_path / "Courbes.gdb"
     print(file_path)
 
-    start_date = datetime(2025, 8, 30, 0)  # Year, Month, Day
-    end_date = datetime(2025, 8, 30, 23)  # Year, Month, Day
+    start_date = datetime(2025, 11, 13, 0)  # Year, Month, Day
+    end_date = datetime(2025, 11, 13, 23)  # Year, Month, Day
     with open(file_path, "r") as f:
         file = f.readlines()[10:]
 
@@ -23,7 +24,7 @@ if __name__ == "__main__":
     df = pd.DataFrame(data, columns=columns)
 
     # Convert to datetime and numeric
-    df["Time"] = pd.to_datetime(df["Time"], errors='coerce')
+    df["Time"] = pd.to_datetime(df["Time"], format="%d.%m.%Y %H:%M:%S", errors='coerce')
     for col in columns[1:]:
         df[col] = pd.to_numeric(df[col], errors='coerce')
 
@@ -37,6 +38,8 @@ if __name__ == "__main__":
         #     plt.yscale("log")
         plt.ylabel(col)
         plt.xlim([start_date, end_date])
+        if i == 0:
+            plt.ylim([0, 20])
         plt.grid(alpha=0.5)
 
         ax = plt.gca()
@@ -55,5 +58,5 @@ if __name__ == "__main__":
             plt.xlabel("Date")
 
     plt.tight_layout()
-    plt.savefig(work_path / "monitor_value_zoom_30_Aug.png", dpi=300)
+    plt.savefig(work_path / "monitor_value_zoom_13_Nov.png", dpi=300)
     plt.close()
